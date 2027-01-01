@@ -208,8 +208,8 @@ function cli (args) {
       }
 
       template.lintConfig = template.type === 'module'
-        ? 'import neostandard from \'neostandard\'\n\nexport default neostandard()'
-        : '\'use strict\'\n\nmodule.exports = require(\'neostandard\')()'
+        ? 'import neostandard from \'neostandard\'\n\nexport default neostandard()\n'
+        : '\'use strict\'\n\nmodule.exports = require(\'neostandard\')()\n'
     }
   }
 

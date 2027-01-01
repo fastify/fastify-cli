@@ -22,14 +22,14 @@ const pluginTemplate = {
     lint: 'eslint',
     test: 'npm run lint && npm run unit && npm run test:typescript',
     'test:typescript': 'tstyche',
-    unit: 'node --test'
+    unit: 'node --test "test/**/*.test.js"'
   },
   dependencies: {
     'fastify-plugin': cliPkg.dependencies['fastify-plugin']
   },
   devDependencies: {
     '@types/node': cliPkg.devDependencies['@types/node'],
-    fastify: cliPkg.devDependencies.fastify,
+    fastify: cliPkg.dependencies.fastify,
     'fastify-tsconfig': cliPkg.devDependencies['fastify-tsconfig'],
     eslint: cliPkg.devDependencies.eslint,
     neostandard: cliPkg.devDependencies.neostandard,

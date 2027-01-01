@@ -152,6 +152,9 @@ function define (t) {
     t.assert.strictEqual(pkg.scripts.lint, 'eslint --fix')
     t.assert.strictEqual(pkg.devDependencies.eslint, cliPkg.devDependencies.eslint)
     t.assert.strictEqual(pkg.devDependencies.neostandard, cliPkg.devDependencies.neostandard)
+
+    const config = await fsPromises.readFile(path.join(dir, 'eslint.config.mjs'), 'utf8')
+    t.assert.ok(config.endsWith('\n'))
   })
 
   function verifyPkg (t, dir = workdir, pkgName = 'workdir') {
